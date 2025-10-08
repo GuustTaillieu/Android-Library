@@ -1,8 +1,7 @@
-package be.howest.library
+package be.howest.mobilesecurity
 
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
-import be.howest.mobilesecurity.App
 
 fun main() = application {
     Window(

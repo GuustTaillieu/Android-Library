@@ -1,4 +1,4 @@
-package be.howest.library
+package be.howest.mobilesecurity
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

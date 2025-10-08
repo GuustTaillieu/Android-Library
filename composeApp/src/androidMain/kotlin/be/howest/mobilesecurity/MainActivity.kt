@@ -1,4 +1,4 @@
-package be.howest.library
+package be.howest.mobilesecurity
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
