@@ -189,7 +189,7 @@ fun BookListScreen(
                   when {
                     state.errorMessage != null -> {
                       Text(
-                        text = state.errorMessage.toString(),
+                        text = state.errorMessage.asString(),
                         textAlign = TextAlign.Center,
                       )
                     }

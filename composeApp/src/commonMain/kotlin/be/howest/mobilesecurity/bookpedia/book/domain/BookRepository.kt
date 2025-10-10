@@ -1,0 +1,8 @@
+package be.howest.mobilesecurity.bookpedia.book.domain
+
+import be.howest.mobilesecurity.bookpedia.core.domain.DataError
+import be.howest.mobilesecurity.bookpedia.core.domain.Result
+
+interface BookRepository {
+    suspend fun searchBooks(query: String, resultLimit: Int? = null): Result<List<Book>, DataError.Remote>
+}

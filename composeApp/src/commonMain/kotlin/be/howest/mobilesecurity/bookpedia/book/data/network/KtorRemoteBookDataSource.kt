@@ -1,0 +1,41 @@
+package be.howest.mobilesecurity.bookpedia.book.data.network
+
+import be.howest.mobilesecurity.bookpedia.book.data.dto.SearchResponseDto
+import be.howest.mobilesecurity.bookpedia.book.domain.Book
+import be.howest.mobilesecurity.bookpedia.core.data.safeCall
+import be.howest.mobilesecurity.bookpedia.core.domain.DataError
+import be.howest.mobilesecurity.bookpedia.core.domain.Result
+import io.ktor.client.HttpClient
+import io.ktor.client.request.get
+import io.ktor.client.request.parameter
+
+const val BASE_URL = "https://openlibrary.org"
+
+class KtorRemoteBookDataSource(
+    private val httpClient: HttpClient,
+) {
+    suspend fun searchBooks(
+        query: String,
+        resultLimit: Int? = 20,
+    ): Result<SearchResponseDto, DataError.Remote> =
+        safeCall {
+            httpClient.get(
+                urlString = "${BASE_URL}/search.json",
+            ) {
+                parameter("q", query)
+                parameter("limit", resultLimit)
+                parameter("language", "eng")
+                parameter(
+                    "fields",
+                    "key,title,author_name,author_key,cover_edition_key,cover_i,ratings_average,ratings_count,first_publish_year,language,number_of_pages_median,edition_count",
+                )
+            }
+        }
+
+    suspend fun getBookDetails(bookId: String): Result<Book, DataError> =
+        safeCall {
+            httpClient.get(
+                urlString = "${BASE_URL}/works/$bookId.json",
+            )
+        }
+}

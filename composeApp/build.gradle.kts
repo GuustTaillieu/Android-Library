@@ -84,11 +84,11 @@ kotlin {
 }
 
 android {
-    namespace = "be.howest.library"
+    namespace = "be.howest.mobilesecurity"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
 
     defaultConfig {
-        applicationId = "be.howest.library"
+        applicationId = "be.howest.mobilesecurity"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = 1
@@ -116,11 +116,11 @@ dependencies {
 
 compose.desktop {
     application {
-        mainClass = "be.howest.library.MainKt"
+        mainClass = "be.howest.mobilesecurity.MainKt"
 
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "be.howest.library"
+            packageName = "be.howest.mobilesecurity"
             packageVersion = "1.0.0"
         }
     }

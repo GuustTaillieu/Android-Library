@@ -6,4 +6,11 @@
     <string name="favorites">Favorites</string>
     <string name="no_results">Oops, it seems like no books were found with that search query</string>
     <string name="no_favorite_results">No favorites were found</string>
+    <string name="data_error_disk_full">Oops, it seems like your disk is full.</string>
+    <string name="data_error_unknown">Oops, it seems like something went wrong.</string>
+    <string name="data_error_serialization">Oops, it seems like something went wrong while processing the data.</string>
+    <string name="data_error_no_internet">Oops, it seems like there is a problem with your network connection.</string>
+    <string name="data_error_request_timeout">Oops, it seems like the request timed out.</string>
+    <string name="data_error_too_many_requests">Oops, it seems like there are too many requests being made. Please try again later.</string>
+    <string name="data_error_server">Oops, it seems like there is a problem with the server.</string>
 </resources>
