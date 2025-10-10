@@ -9,23 +9,17 @@ import be.howest.mobilesecurity.bookpedia.book.presentation.book_list.BookListVi
 import be.howest.mobilesecurity.bookpedia.core.data.HttpClientFactory
 import io.ktor.client.engine.HttpClientEngine
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 @Preview
 fun App(
-    engine: HttpClientEngine
 ) {
+    val viewModel = koinViewModel<BookListViewModel>()
+
     MaterialTheme {
         BookListScreenRoot(
-            viewModel = remember { BookListViewModel(
-                dataSource = DefaultBookRepository(
-                    remoteBookDataSource = KtorRemoteBookDataSource(
-                        httpClient = HttpClientFactory.create(
-                            engine = engine
-                        )
-                    )
-                )
-            ) },
+            viewModel = viewModel,
             onBookClick = {}
         )
     }

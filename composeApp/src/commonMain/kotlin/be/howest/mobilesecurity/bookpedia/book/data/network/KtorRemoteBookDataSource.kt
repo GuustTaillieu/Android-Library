@@ -13,10 +13,10 @@ const val BASE_URL = "https://openlibrary.org"
 
 class KtorRemoteBookDataSource(
     private val httpClient: HttpClient,
-) {
-    suspend fun searchBooks(
+): RemoteBookDataSource {
+    override suspend fun searchBooks(
         query: String,
-        resultLimit: Int? = 20,
+        resultLimit: Int?,
     ): Result<SearchResponseDto, DataError.Remote> =
         safeCall {
             httpClient.get(
