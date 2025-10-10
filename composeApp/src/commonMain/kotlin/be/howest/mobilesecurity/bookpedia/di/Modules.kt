@@ -4,6 +4,7 @@ import be.howest.mobilesecurity.bookpedia.book.data.network.KtorRemoteBookDataSo
 import be.howest.mobilesecurity.bookpedia.book.data.network.RemoteBookDataSource
 import be.howest.mobilesecurity.bookpedia.book.data.repository.DefaultBookRepository
 import be.howest.mobilesecurity.bookpedia.book.domain.BookRepository
+import be.howest.mobilesecurity.bookpedia.book.presentation.SelectedBookViewModel
 import be.howest.mobilesecurity.bookpedia.book.presentation.book_list.BookListViewModel
 import be.howest.mobilesecurity.bookpedia.core.data.HttpClientFactory
 import org.koin.core.module.Module
@@ -20,4 +21,5 @@ val sharedModule = module {
     singleOf(::DefaultBookRepository).bind<BookRepository>()
 
     viewModelOf(::BookListViewModel)
+    viewModelOf(::SelectedBookViewModel)
 }
