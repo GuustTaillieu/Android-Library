@@ -17,6 +17,9 @@ import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import be.howest.mobilesecurity.bookpedia.book.presentation.SelectedBookViewModel
+import be.howest.mobilesecurity.bookpedia.book.presentation.book_detail.BookDetailAction
+import be.howest.mobilesecurity.bookpedia.book.presentation.book_detail.BookDetailScreenRoot
+import be.howest.mobilesecurity.bookpedia.book.presentation.book_detail.BookDetailViewModel
 import be.howest.mobilesecurity.bookpedia.book.presentation.book_list.BookListScreenRoot
 import be.howest.mobilesecurity.bookpedia.book.presentation.book_list.BookListViewModel
 import org.jetbrains.compose.ui.tooling.preview.Preview
@@ -58,16 +61,21 @@ fun App(
                     val selectedBookViewModel = it.sharedKoinViewModel<SelectedBookViewModel>(
                         navController = navController
                     )
+                    val viewModel = koinViewModel<BookDetailViewModel>()
                     val selectedBook by selectedBookViewModel.selectedBook.collectAsStateWithLifecycle()
 
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = "Book Details for ${selectedBook?.title ?: "Unknown"}"
-                        )
+                    LaunchedEffect(selectedBook) {
+                        selectedBook?.let {
+                            viewModel.onAction(BookDetailAction.OnSelectedBookChange(it) )
+                        }
                     }
+
+                    BookDetailScreenRoot(
+                        viewModel = viewModel,
+                        onBackClick = {
+                            navController.navigateUp()
+                        }
+                    )
                 }
             }
         }

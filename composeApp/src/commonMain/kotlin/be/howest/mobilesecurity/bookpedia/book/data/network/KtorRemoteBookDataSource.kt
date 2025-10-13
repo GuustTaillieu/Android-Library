@@ -1,5 +1,6 @@
 package be.howest.mobilesecurity.bookpedia.book.data.network
 
+import be.howest.mobilesecurity.bookpedia.book.data.dto.BookWorkDto
 import be.howest.mobilesecurity.bookpedia.book.data.dto.SearchResponseDto
 import be.howest.mobilesecurity.bookpedia.book.domain.Book
 import be.howest.mobilesecurity.bookpedia.core.data.safeCall
@@ -32,8 +33,8 @@ class KtorRemoteBookDataSource(
             }
         }
 
-    suspend fun getBookDetails(bookId: String): Result<Book, DataError> =
-        safeCall {
+    override suspend fun getBookDetails(bookId: String): Result<BookWorkDto, DataError.Remote> =
+        safeCall<BookWorkDto> {
             httpClient.get(
                 urlString = "${BASE_URL}/works/$bookId.json",
             )

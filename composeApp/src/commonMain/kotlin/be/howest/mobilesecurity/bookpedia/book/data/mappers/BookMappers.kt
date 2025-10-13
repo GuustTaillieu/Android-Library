@@ -18,6 +18,6 @@ fun SearchedBookDto.toBook(): Book =
         firstPublishedYear = firstPublishedYear.toString(),
         averageRating = averageRating,
         ratingCount = ratingsCount,
-        numEditions = numEditions ?: 0,
-        numPages = numPagesMedian ?: 0,
+        numEditions = numEditions ?: 1,
+        numPages = numPagesMedian,
     )

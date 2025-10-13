@@ -5,7 +5,7 @@ import be.howest.mobilesecurity.bookpedia.book.domain.Book
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-class SelectedBookViewModel: ViewModel() {
+class SelectedBookViewModel : ViewModel() {
     private val _selectedBook = MutableStateFlow<Book?>(null)
     val selectedBook = _selectedBook.asStateFlow()
 
